@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quarter Turn</title>
+    <meta name="description" content="Put your phone on a wobbly table, rock it, and get the turn or the shim that stops it." />
+    <meta name="theme-color" content="#d3d9d5" />
+    <meta property="og:title" content="Quarter Turn" />
+    <meta property="og:description" content="Every wobbly table has a still spot. Find it with your phone." />
+    <meta property="og:image" content="./og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script>
+      try {
+        var p = JSON.parse(localStorage.getItem('qt.prefs.v1') || '{}');
+        var d = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Quarter Turn needs JavaScript. It measures and draws everything on your own device.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
